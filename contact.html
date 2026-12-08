@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Adrix</title>
+  <meta name="description" content="Start a project with Adrix. Tell us about your brand and goals; we reply within one business day.">
+  <meta name="theme-color" content="#0a0812">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__adrix)document.documentElement.classList.remove('js')},4000);</script>
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero page-hero--short">
+      <div class="page-hero__bg" data-shader aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow" data-hero-fade>Contact</span>
+        <h1 class="display page-hero__title" data-hero-split>Let's make some <span class="serif">noise.</span></h1>
+        <div class="page-hero__meta">
+          <p class="lead" data-hero-fade>Tell us where you are and where you want to be. We reply within one business day with honest next steps, even if that's "you don't need an agency yet".</p>
+          <span class="mono muted" data-hero-fade>Avg. reply time: 4 hours</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-grid">
+        <aside class="contact-info" data-reveal-group>
+          <div>
+            <span class="eyebrow">Email</span>
+            <!-- PLACEHOLDER contact details -->
+            <p class="mt-1"><a class="big link-arrow" href="mailto:hello@adrix.agency">hello@adrix.agency</a></p>
+          </div>
+          <div>
+            <span class="eyebrow">Prefer a call?</span>
+            <p class="mt-1 muted">Book a free 30-minute discovery call and we'll audit one channel live.</p>
+            <a class="btn mt-2" data-btn href="mailto:hello@adrix.agency?subject=Discovery%20call">Book a call</a>
+          </div>
+          <div class="offices">
+            <div class="office card"><h4>Studio hours</h4><p>Mon–Fri<br>9:00 – 18:00</p></div>
+            <div class="office card"><h4>Working</h4><p>Remote-first,<br>clients worldwide</p></div>
+          </div>
+          <div>
+            <span class="eyebrow">Follow</span>
+            <div class="socials mt-1"><a class="link-arrow" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a class="link-arrow" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a class="link-arrow" href="https://x.com/" target="_blank" rel="noopener">X</a></div>
+          </div>
+        </aside>
+
+        <!-- Enquiries are delivered by Web3Forms (https://web3forms.com) to the inbox you registered there. -->
+        <form class="form card" data-form data-endpoint="https://api.web3forms.com/submit" novalidate style="padding:clamp(1.5rem,4vw,3.2rem)">
+          <!-- PASTE YOUR WEB3FORMS ACCESS KEY BELOW (replace YOUR_WEB3FORMS_ACCESS_KEY). It is safe to keep in page source. -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="from_name" value="Adrix website">
+          <!-- Honeypot: hidden from people, bots tick it -->
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="form__fields">
+            <fieldset>
+              <legend>What can we help with?</legend>
+              <div class="chips">
+                <input type="checkbox" id="s-brand" name="services" value="Brand"><label for="s-brand">Brand</label>
+                <input type="checkbox" id="s-paid" name="services" value="Performance"><label for="s-paid">Paid media</label>
+                <input type="checkbox" id="s-social" name="services" value="Social"><label for="s-social">Social &amp; content</label>
+                <input type="checkbox" id="s-web" name="services" value="Web"><label for="s-web">Website</label>
+                <input type="checkbox" id="s-seo" name="services" value="SEO"><label for="s-seo">SEO</label>
+                <input type="checkbox" id="s-video" name="services" value="Video"><label for="s-video">Video</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Monthly budget</legend>
+              <div class="chips">
+                <input type="radio" id="b1" name="budget" value="<3k"><label for="b1">&lt; $3k</label>
+                <input type="radio" id="b2" name="budget" value="3-6k"><label for="b2">$3–6k</label>
+                <input type="radio" id="b3" name="budget" value="6-15k"><label for="b3">$6–15k</label>
+                <input type="radio" id="b4" name="budget" value="15k+"><label for="b4">$15k+</label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <div class="field"><input id="f-name" name="name" type="text" placeholder=" " required autocomplete="name"><label for="f-name">Your name *</label><span class="field__line"></span></div>
+              <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email"><label for="f-email">Email *</label><span class="field__line"></span></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><input id="f-company" name="company" type="text" placeholder=" " autocomplete="organization"><label for="f-company">Company</label><span class="field__line"></span></div>
+              <div class="field"><input id="f-site" name="website" type="url" placeholder=" "><label for="f-site">Website</label><span class="field__line"></span></div>
+            </div>
+            <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">Tell us about your goals *</label><span class="field__line"></span></div>
+            <div class="form__error" role="alert" hidden>
+              <span data-error-text></span>
+              <a href="mailto:hello@adrix.agency">hello@adrix.agency</a>
+            </div>
+            <div class="flex between items-center wrap gap-1">
+              <p class="form__note">By sending, you agree to be contacted about your enquiry.</p>
+              <span data-magnetic><button class="btn btn--primary btn--lg" type="submit"><span class="btn__label"><span data-text="Send enquiry">Send enquiry</span></span><span class="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 18 18 6M18 6H8.5M18 6v9.5"/></svg></span></button></span>
+            </div>
+          </div>
+          <div class="form__success" role="status">
+            <span class="eyebrow">Message received</span>
+            <h2 class="h2 mt-2">Thank you. <span class="serif">Talk soon.</span></h2>
+            <p class="lead mt-2">We'll review your details and reply within one business day with next steps.</p>
+            <a class="btn mt-3" data-btn href="work.html">Browse our work meanwhile</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--line">
+      <div class="container faq-wrap">
+        <div><span class="eyebrow">Before you ask</span><h2 class="h2 mt-2" data-split>What <span class="serif">happens</span> next?</h2></div>
+        <div class="faq" data-accordion="single">
+          <div class="faq__item" data-acc-item data-open><button class="faq__q" data-acc-trigger>1. We review your enquiry<span class="plus" aria-hidden="true"></span></button><div class="faq__a" data-acc-body><p>A strategist (not a salesperson) looks at your site, ads and socials before we talk.</p></div></div>
+          <div class="faq__item" data-acc-item><button class="faq__q" data-acc-trigger>2. Discovery call<span class="plus" aria-hidden="true"></span></button><div class="faq__a" data-acc-body><p>30 minutes on your goals, numbers and constraints, plus a few quick wins you can use whether or not we work together.</p></div></div>
+          <div class="faq__item" data-acc-item><button class="faq__q" data-acc-trigger>3. Proposal in 5 days<span class="plus" aria-hidden="true"></span></button><div class="faq__a" data-acc-body><p>A clear plan with scope, timeline, team, pricing and the targets we'll hold ourselves to.</p></div></div>
+          <div class="faq__item" data-acc-item><button class="faq__q" data-acc-trigger>4. Kick-off<span class="plus" aria-hidden="true"></span></button><div class="faq__a" data-acc-body><p>Onboarding, access, and a discovery sprint. Most clients see their first work within two weeks.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shader-bg.js"></script>
+</body>
+</html>

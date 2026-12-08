@@ -1,0 +1,11 @@
+# Local Claude Code config and installed third-party skills (restore with: npx skills install)
+.claude/
+# Taste skill check output
+.taste-skill/
+shots/
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/
