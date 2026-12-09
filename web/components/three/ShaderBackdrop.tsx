@@ -49,6 +49,11 @@ void main(){
   gl_FragColor = vec4(col, 1.);
 }`;
 
+const rgb = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
+};
+
 function Plane({ host }: { host: React.RefObject<HTMLDivElement | null> }) {
   const size = useThree((s) => s.size);
   const target = useRef(new THREE.Vector2(0.7, 0.6));
@@ -57,9 +62,11 @@ function Plane({ host }: { host: React.RefObject<HTMLDivElement | null> }) {
     uTime: { value: Math.random() * 100 },
     uRes: { value: new THREE.Vector2(1, 1) },
     uMouse: { value: new THREE.Vector2(0.7, 0.6) },
-    uCyan: { value: new THREE.Color('#22e4f2') },
-    uViolet: { value: new THREE.Color('#8b5cf6') },
-    uMagenta: { value: new THREE.Color('#d946ef') },
+    // Raw sRGB values on purpose: THREE.Color would convert hex to linear (three's colour
+    // management), which darkens the shader compared with the original site.
+    uCyan: { value: rgb('#22e4f2') },
+    uViolet: { value: rgb('#8b5cf6') },
+    uMagenta: { value: rgb('#d946ef') },
     uScroll: { value: 0 },
   }), []);
   uniforms.uRes.value.set(size.width, size.height);
