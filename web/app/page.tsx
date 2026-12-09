@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import HeroScene from '@/components/three/HeroScene';
 import GlassA from '@/components/three/GlassA';
+import FlyIntoA from '@/components/motion/FlyIntoA';
 
 export const metadata: Metadata = {
   title: "Adrix — Creative & Performance Marketing Agency",
@@ -43,6 +44,9 @@ export default function HomePage() {
               </div>
             </div>
           </section>
+
+          {/* ============ 01 FLY INTO THE A ============ */}
+          <FlyIntoA />
 
           {/* ============ CLIENT MARQUEE ============ */}
           {/* PLACEHOLDER client names — replace with your real clients */}

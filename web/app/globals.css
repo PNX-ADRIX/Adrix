@@ -773,3 +773,60 @@ html.js:not(.entered) :is([data-hero-split], [data-hero-fade]) { opacity: 0; }
 .cta .container { position: relative; z-index: 2; }
 .cta__glass { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .cta__glass canvas { width: 100% !important; height: 100% !important; }
+
+/* =========================================================
+   Story scenes from the motion lab: 01 Fly into the A (home),
+   06 Results chart and 07 Fly through the work (Work page)
+   ========================================================= */
+.scene-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+
+/* 01 Fly into the A */
+.fly__stage { position: relative; height: 100%; }
+.fly__world { position: absolute; inset: 0; overflow: hidden; }
+.fly__world-bg {
+  position: absolute; inset: -6%;
+  background:
+    radial-gradient(42% 55% at 18% 28%, rgba(34, 228, 242, 0.95), transparent 70%),
+    radial-gradient(40% 50% at 82% 22%, rgba(217, 70, 239, 0.9), transparent 70%),
+    radial-gradient(55% 60% at 62% 82%, rgba(139, 92, 246, 0.95), transparent 70%),
+    linear-gradient(120deg, #22b8f2, #4f9cf7 40%, #8b5cf6 75%, #c246ee);
+  animation: flyDrift 14s ease-in-out infinite alternate;
+}
+.fly__world-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 8, 18, 0.82), rgba(10, 8, 18, 0.25) 70%), linear-gradient(0deg, rgba(10, 8, 18, 0.6), transparent 50%); }
+@keyframes flyDrift { to { transform: translate3d(3%, -2%, 0) rotate(4deg) scale(1.06); } }
+.fly__world-copy { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.4rem; padding-bottom: clamp(6rem, 15vh, 9rem); }
+.fly__world-copy .display { max-width: 12ch; }
+.fly__world-copy .display .serif { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+.fly__curtain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: block; }
+.fly__crect { fill: var(--bg); }
+.fly__edge path { stroke: rgba(243, 241, 250, 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fly__intro { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(5.5rem, 13vh, 8rem); display: grid; justify-items: center; gap: 0.7rem; text-align: center; pointer-events: none; }
+.fly__intro-line { margin: 0; font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--ink-2); }
+.fly.is-static .fly__curtain, .fly.is-static .fly__intro { display: none; }
+
+/* 06 Results that draw themselves */
+.rchart { display: flex; align-items: center; }
+.rchart__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.rchart__copy .h2 { margin: 1.4rem 0 2.2rem; }
+.rchart__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-bottom: 1.6rem; }
+.rchart__stats b { display: block; font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.rchart__stats span { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.rchart__chart { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: clamp(1rem, 2.4vw, 2rem); }
+.rchart__chart svg { display: block; width: 100%; height: auto; max-height: 52vh; overflow: visible; }
+.rchart__gridlines line { stroke: rgba(243, 241, 250, 0.07); }
+.rchart__gridlines text { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); letter-spacing: 0.04em; }
+.rchart__label { fill: var(--ink); font-family: var(--font-sans); font-size: 13px; }
+.rchart__head { filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.9)); }
+@media (max-width: 900px) {
+  .rchart__grid { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 4rem; }
+  .rchart__copy .h2 { margin: 0.8rem 0 1.2rem; }
+  .rchart__stats b { font-size: 1.9rem; }
+}
+
+/* 07 Fly through the work */
+.tunnel { background: radial-gradient(ellipse 70% 60% at 50% 50%, #17112b, var(--bg) 72%); }
+.tunnel__canvas { position: absolute; inset: 0; }
+.tunnel__canvas canvas { display: block; width: 100%; height: 100%; }
+.tunnel__hud { position: absolute !important; left: 0; right: 0; top: clamp(5.5rem, 12vh, 7rem); z-index: 1; display: flex; justify-content: space-between; pointer-events: none; }
+.tunnel__end { position: absolute; left: 50%; bottom: clamp(5.5rem, 13vh, 8rem); z-index: 2; transform: translateX(-50%); opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .fly__world-bg { animation: none; } .tunnel__end { opacity: 1; visibility: visible; } }

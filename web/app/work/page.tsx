@@ -2,6 +2,8 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import ShaderBackdrop from '@/components/three/ShaderBackdrop';
+import ResultsChart from '@/components/motion/ResultsChart';
+import WorkTunnel from '@/components/three/WorkTunnel';
 
 export const metadata: Metadata = {
   title: "Work — Adrix",
@@ -43,6 +45,9 @@ export default function WorkPage() {
               </div>
             </div>
           </section>
+
+          {/* 06 Results that draw themselves: the featured case study, week by week */}
+          <ResultsChart />
 
           <section className="section section--tight" data-filter-scope="">
             <div className="container">
@@ -103,6 +108,9 @@ export default function WorkPage() {
               <div className="art art--mono" data-art="mono"><div className="art__inner"></div><div className="art__shape"></div></div>
             </div>
           </section>
+
+          {/* 07 Fly through the work, in 3D */}
+          <WorkTunnel />
 
           <section className="section section--line cta">
             <div className="container cta__inner">
