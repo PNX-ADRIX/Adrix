@@ -1,6 +1,6 @@
 'use client';
-/* Persistent chrome around every route: header, menu, footer, cursor, preloader and the
-   column wipe. Owns Lenis smooth scroll and intercepts internal links so a route change
+/* Persistent chrome around every route: header, menu, footer, cursor and the column wipe
+   between pages. Owns Lenis smooth scroll and intercepts internal links so a route change
    plays cover → navigate → reveal instead of a hard page load. */
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -61,7 +61,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   };
   rt.closeMenu = () => toggleMenu(false);
 
-  /* ---------- One-time boot: Lenis, cursor, header, links, preloader ---------- */
+  /* ---------- One-time boot: Lenis, cursor, header, links, first paint ---------- */
   useEffect(() => {
     const root = document.documentElement;
     (window as unknown as { __adrix: boolean }).__adrix = true;
@@ -157,35 +157,9 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       if (a) router.prefetch(a.pathname);
     });
 
-    // First paint: preloader on the first visit of the session, otherwise lift the wipe
-    const usePreloader = root.classList.contains('first-visit');
-    try { sessionStorage.setItem('adrix-visited', '1'); } catch { /* private mode */ }
-    if (usePreloader) {
-      const pre = $('.preloader')!;
-      const count = $('.preloader__count', pre)!;
-      const letters = $$('.preloader__logo svg path', pre);
-      const counter = { v: 0 };
-      rt.lenis?.stop();
-      gsap.timeline()
-        .from(letters, { yPercent: 120, opacity: 0, stagger: 0.07, duration: 1.2, ease: 'expo.out' })
-        .to(counter, { v: 100, duration: 1.8, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(counter.v)); } }, 0)
-        .to('.preloader__bar', { scaleX: 1, duration: 1.8, ease: 'power2.inOut' }, 0)
-        .to(letters, { yPercent: -110, stagger: 0.04, duration: 0.7, ease: 'expo.in' }, '+=0.1')
-        .to([count, '.preloader__meta'], { opacity: 0, duration: 0.4 }, '<')
-        .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=0.15')
-        .add(() => { root.classList.remove('first-visit'); enter(); rt.booted = true; }, '-=0.6')
-        .set(pre, { display: 'none' });
-    } else if (root.classList.contains('is-covering')) {
-      gsap.set(cols, { scaleY: 1 });
-      root.classList.remove('is-covering');
-      rt.pageReady.then(() => {
-        gsap.timeline()
-          .to(cols, { scaleY: 0, transformOrigin: 'top', duration: 0.8, ease: 'expo.inOut', stagger: 0.05 })
-          .add(() => { enter(); rt.booted = true; }, 0.35);
-      });
-    } else {
-      rt.pageReady.then(() => { enter(); rt.booted = true; });
-    }
+    // First paint: no loading screen. The page is visible at once; its hero entrance
+    // (headline rising, particles forming the logo) starts as soon as fonts are ready.
+    rt.pageReady.then(() => { enter(); rt.booted = true; });
 
     // Header + footer behaviours (magnetic CTA, newsletter, footer wordmark)
     const head = initScope(header);
@@ -287,12 +261,6 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <div className="preloader" aria-hidden="true">
-        <div className="preloader__logo"><Logo /></div>
-        <div className="preloader__meta mono muted">Brand · Performance · Content</div>
-        <div className="preloader__count">0</div>
-        <div className="preloader__bar" />
-      </div>
       <div className="transition" aria-hidden="true">
         {[0, 1, 2, 3, 4].map((i) => <div key={i} className="transition__col" />)}
       </div>

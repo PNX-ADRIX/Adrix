@@ -752,9 +752,9 @@ body::after {
 /* =========================================================
    Next.js port additions
    ========================================================= */
-/* Boot states set by the inline script in app/layout.tsx */
-html.js.first-visit .preloader { display: block; }
-html.js.is-covering .transition__col { transform: scaleY(1); }
+/* No loading screen: hero text stays hidden only until the entrance starts (enter() adds
+   .entered); without JS the 4 s fallback in app/layout.tsx removes .js and it shows anyway. */
+html.js:not(.entered) :is([data-hero-split], [data-hero-fade]) { opacity: 0; }
 .page-frame { display: contents; }
 
 /* WebGL layers (react-three-fiber canvases) */

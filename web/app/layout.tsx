@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#0a0812' };
 
-// Runs before first paint: hides the page until the shell is ready and decides between the
-// first-visit preloader and the column wipe (falls back to the plain page if JS never boots).
-const BOOT = `(function(){var d=document.documentElement;d.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){if(!sessionStorage.getItem('adrix-visited'))d.classList.add('first-visit');else d.classList.add('is-covering')}}catch(e){}setTimeout(function(){if(!window.__adrix)d.classList.remove('js')},4000)})();`;
+// Runs before first paint: marks JS as available (hero text waits for its entrance) and falls
+// back to the plain page if the app never boots.
+const BOOT = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__adrix)d.classList.remove('js')},4000)})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -24,7 +24,7 @@ type State = {
   lenis: Lenis | null;
   entered: boolean;
   queue: (() => void)[];
-  booted: boolean; // first page has been revealed (preloader or wipe done)
+  booted: boolean; // first page has entered
   covering: boolean; // the transition wipe is covering the screen
   closeMenu: () => void;
   pageReady: Promise<unknown>;
@@ -36,6 +36,7 @@ export function whenEntered(fn: () => void) {
 }
 export function enter() {
   rt.entered = true;
+  document.documentElement.classList.add('entered');
   document.dispatchEvent(new CustomEvent('adrix:enter'));
   rt.queue.splice(0).forEach((fn) => fn());
   rt.lenis?.start();
