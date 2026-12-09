@@ -760,7 +760,15 @@ html.js:not(.entered) :is([data-hero-split], [data-hero-fade]) { opacity: 0; }
 /* WebGL layers (react-three-fiber canvases) */
 .gl-layer { position: absolute; inset: 0; z-index: 0; }
 .gl-layer canvas { width: 100% !important; height: 100% !important; display: block; }
-.gl-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+/* Shown if WebGL is unavailable for the page-hero shader:
+   the same dark ground with the shader's violet and cyan glows. */
+.page-hero__bg {
+  background:
+    radial-gradient(60% 55% at 82% 42%, rgba(139, 92, 246, 0.28), transparent 70%),
+    radial-gradient(45% 45% at 8% 12%, rgba(34, 228, 242, 0.1), transparent 70%),
+    radial-gradient(50% 50% at 55% 90%, rgba(217, 70, 239, 0.1), transparent 70%),
+    #0c0916;
+}
 .cta { position: relative; overflow: hidden; }
 .cta .container { position: relative; z-index: 2; }
 .cta__glass { position: absolute; inset: 0; z-index: 0; pointer-events: none; }

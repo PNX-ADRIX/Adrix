@@ -1,19 +1,22 @@
 'use client';
 /* Flowing topographic shader behind interior page heroes: domain-warped fBm with contour
-   lines, a cursor glow and a scroll drift. */
-import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
-import * as THREE from 'three';
-import LazyCanvas from './LazyCanvas';
-import { reducedMotion } from './quality';
+   lines, a cursor glow and a scroll drift. A straight port of the original site's
+   js/shader-bg.js, drawn with plain WebGL (no three.js / react-three-fiber) so it starts on the
+   first frame, exactly as before. */
+import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from '@/lib/runtime';
 
-const frag = /* glsl */ `
+const VERT = `attribute vec2 aPos; varying vec2 vUv;
+void main(){ vUv = aPos * .5 + .5; gl_Position = vec4(aPos, 0., 1.); }`;
+
+const FRAG = `
 precision highp float;
 varying vec2 vUv;
 uniform float uTime, uScroll;
 uniform vec2 uRes, uMouse;
-uniform vec3 uCyan, uViolet, uMagenta;
+const vec3 uCyan = vec3(0.133, 0.894, 0.949);    /* #22e4f2 */
+const vec3 uViolet = vec3(0.545, 0.361, 0.965);  /* #8b5cf6 */
+const vec3 uMagenta = vec3(0.851, 0.275, 0.937); /* #d946ef */
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
   vec2 i = floor(p), f = fract(p);
@@ -37,87 +40,111 @@ void main(){
   vec2 m = (uMouse - .5) * asp;
   float glow = smoothstep(.75, 0., length(p - m));
   float g = clamp(vUv.x * .8 + q.x * .5 - .1, 0., 1.);
-  vec3 accent = g < .5 ? mix(uCyan, uViolet, g * 2.) : mix(uViolet, uMagenta, g * 2. - 1.);
+  vec3 uAccent = g < .5 ? mix(uCyan, uViolet, g * 2.) : mix(uViolet, uMagenta, g * 2. - 1.);
   vec3 col = vec3(.039, .031, .071);
-  col = mix(col, accent * .8, smoothstep(.5, 1., f) * .8);
+  col = mix(col, uAccent * .8, smoothstep(.5, 1., f) * .8);
   col = mix(col, vec3(.9, .85, 1.), smoothstep(.8, 1.1, f) * .25);
   float c = abs(fract(f * 9. - uTime * .015) - .5);
   col += smoothstep(.035, 0., c) * (.05 + glow * .18) * vec3(.92, .9, 1.);
-  col += accent * glow * .1;
+  col += uAccent * glow * .1;
   float vig = smoothstep(1.25, .2, length((vUv - .5) * vec2(1.4, 1.)));
   col *= mix(.35, 1., vig);
   gl_FragColor = vec4(col, 1.);
 }`;
 
-const rgb = (hex: string) => {
-  const n = parseInt(hex.slice(1), 16);
-  return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
-};
-
-function Plane({ host }: { host: React.RefObject<HTMLDivElement | null> }) {
-  const size = useThree((s) => s.size);
-  const target = useRef(new THREE.Vector2(0.7, 0.6));
-  const reduce = useMemo(reducedMotion, []);
-  const uniforms = useMemo(() => ({
-    uTime: { value: Math.random() * 100 },
-    uRes: { value: new THREE.Vector2(1, 1) },
-    uMouse: { value: new THREE.Vector2(0.7, 0.6) },
-    // Raw sRGB values on purpose: THREE.Color would convert hex to linear (three's colour
-    // management), which darkens the shader compared with the original site.
-    uCyan: { value: rgb('#22e4f2') },
-    uViolet: { value: rgb('#8b5cf6') },
-    uMagenta: { value: rgb('#d946ef') },
-    uScroll: { value: 0 },
-  }), []);
-  uniforms.uRes.value.set(size.width, size.height);
-
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      target.current.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
-    };
-    window.addEventListener('pointermove', move);
-    const st = reduce ? null : ScrollTrigger.create({
-      trigger: el, start: 'top top', end: 'bottom top', scrub: true,
-      onUpdate: (s) => { uniforms.uScroll.value = s.progress; },
-    });
-    return () => { window.removeEventListener('pointermove', move); st?.kill(); };
-  }, [host, reduce, uniforms]);
-
-  useFrame((_, dt) => {
-    if (!reduce) uniforms.uTime.value += Math.min(dt, 0.05);
-    uniforms.uMouse.value.lerp(target.current, 0.04);
-  });
-
-  return (
-    <mesh frustumCulled={false}>
-      <planeGeometry args={[2, 2]} />
-      <shaderMaterial
-        uniforms={uniforms}
-        vertexShader="varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }"
-        fragmentShader={frag}
-        depthTest={false}
-        depthWrite={false}
-      />
-    </mesh>
-  );
+function compile(gl: WebGLRenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)!;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  return s;
 }
 
 export default function ShaderBackdrop({ className = 'page-hero__bg' }: { className?: string }) {
   const host = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={host} className={className} aria-hidden="true">
-      <LazyCanvas
-        className="gl-layer"
-        dpr={[0.5, 0.9]}
-        gl={{ antialias: false, alpha: false, powerPreference: 'high-performance' }}
-        orthographic
-        camera={{ position: [0, 0, 1] }}
-      >
-        <Plane host={host} />
-      </LazyCanvas>
-    </div>
-  );
+
+  useEffect(() => {
+    const el = host.current!;
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) return; // no WebGL: the CSS background stands in
+    el.appendChild(canvas);
+
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uScroll = gl.getUniformLocation(prog, 'uScroll');
+    const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uMouse = gl.getUniformLocation(prog, 'uMouse');
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let time = Math.random() * 100;
+    let scroll = 0;
+    const mouse = { x: 0.7, y: 0.6 };
+    const target = { x: 0.7, y: 0.6 };
+
+    // Same resolution as the original: 60% of the device pixel ratio (capped at 1.5)
+    const resize = () => {
+      const r = el.getBoundingClientRect();
+      const pr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.6;
+      canvas.width = Math.max(1, Math.floor(r.width * pr));
+      canvas.height = Math.max(1, Math.floor(r.height * pr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, r.width, r.height);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = 1 - (e.clientY - r.top) / r.height;
+    };
+    window.addEventListener('pointermove', move);
+
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(el);
+    const st = reduce ? null : ScrollTrigger.create({
+      trigger: el, start: 'top top', end: 'bottom top', scrub: true,
+      onUpdate: (s) => { scroll = s.progress; },
+    });
+
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!visible) return;
+      if (!reduce) time += dt;
+      mouse.x += (target.x - mouse.x) * 0.04;
+      mouse.y += (target.y - mouse.y) * 0.04;
+      gl.uniform1f(uTime, time);
+      gl.uniform1f(uScroll, scroll);
+      gl.uniform2f(uMouse, mouse.x, mouse.y);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+    loop(last);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      st?.kill();
+      window.removeEventListener('pointermove', move);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas.remove();
+    };
+  }, []);
+
+  return <div ref={host} className={className} aria-hidden="true" />;
 }
