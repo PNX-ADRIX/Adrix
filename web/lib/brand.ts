@@ -8,7 +8,7 @@ export const LOGO_GRADIENT = {
   stops: [[0.0, '#21f0f9'], [0.125, '#2adef5'], [0.25, '#39b2ed'], [0.375, '#4596ea'], [0.5, '#557ce3'], [0.625, '#686ade'], [0.75, '#805edc'], [0.875, '#a152df'], [1.0, '#b944e0']] as [number, string][],
 };
 
-export const EMAIL = 'hello@adrix.agency'; // PLACEHOLDER — replace with the real address
+export const EMAIL = 'work.adrix@gmail.com';
 
 // NEWSLETTER: paste your Mailchimp embedded-form action URL between the quotes.
 // Mailchimp → Audience → Signup forms → Embedded forms → copy the <form action="..."> URL.

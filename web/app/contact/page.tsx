@@ -32,12 +32,12 @@ export default function ContactPage() {
                 <div>
                   <span className="eyebrow">Email</span>
                   {/* PLACEHOLDER contact details */}
-                  <p className="mt-1"><a className="big link-arrow" href="mailto:hello@adrix.agency">hello@adrix.agency</a></p>
+                  <p className="mt-1"><a className="big link-arrow" href="mailto:work.adrix@gmail.com">work.adrix@gmail.com</a></p>
                 </div>
                 <div>
                   <span className="eyebrow">Prefer a call?</span>
                   <p className="mt-1 muted">Book a free 30-minute discovery call and we'll audit one channel live.</p>
-                  <a className="btn mt-2" href="mailto:hello@adrix.agency?subject=Discovery%20call"><span className="btn__label"><span data-text="Book a call">Book a call</span></span><span className="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M18 6H8.5M18 6v9.5" /></svg></span></a>
+                  <a className="btn mt-2" href="mailto:work.adrix@gmail.com?subject=Discovery%20call"><span className="btn__label"><span data-text="Book a call">Book a call</span></span><span className="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M18 6H8.5M18 6v9.5" /></svg></span></a>
                 </div>
                 <div className="offices">
                   <div className="office card"><h4>Studio hours</h4><p>Mon–Fri<br />9:00 – 18:00</p></div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   <div className="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label htmlFor="f-msg">Tell us about your goals *</label><span className="field__line"></span></div>
                   <div className="form__error" role="alert" hidden>
                     <span data-error-text=""></span>
-                    <a href="mailto:hello@adrix.agency">hello@adrix.agency</a>
+                    <a href="mailto:work.adrix@gmail.com">work.adrix@gmail.com</a>
                   </div>
                   <div className="flex between items-center wrap gap-1">
                     <p className="form__note">By sending, you agree to be contacted about your enquiry.</p>
