@@ -842,5 +842,3 @@ html.js:not(.entered) :is([data-hero-split], [data-hero-fade]) { opacity: 0; }
 .legal a { color: var(--accent); }
 .legal table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.3rem 0; }
 .legal th, .legal td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); vertical-align: top; }
-.rchart__val { fill: var(--ink); font-family: var(--font-sans); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.rchart__note { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
