@@ -1,7 +1,7 @@
 'use client';
 /* 06 Results that draw themselves (from the motion lab). A case study's growth chart draws as
    you scroll, milestones appear on the line and the figures count up. SVG + GSAP, no WebGL.
-   PLACEHOLDER: the series, milestones and figures belong to the sample Solace Skin case study
+   CURRENTLY UNUSED (removed from the Work page). The series, milestones and figures belong to the sample Solace Skin case study
    on the Work page. Replace them with the real client's numbers. */
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, ScrollTrigger as ST, env } from '@/lib/runtime';

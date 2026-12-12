@@ -32,7 +32,7 @@ export default function ContactPage() {
               <aside className="contact-info" data-reveal-group="">
                 <div>
                   <span className="eyebrow">Email</span>
-                  {/* PLACEHOLDER contact details */}
+                  {/* Contact details: edit EMAIL / WHATSAPP / SOCIALS in lib/brand.ts */}
                   <p className="mt-1"><a className="big link-arrow" href="mailto:work.adrix@gmail.com">work.adrix@gmail.com</a></p>
                 </div>
                 <div>

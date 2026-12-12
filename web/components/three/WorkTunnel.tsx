@@ -2,7 +2,7 @@
 /* 07 Fly through the work, in 3D (from the motion lab). Project cards float in a spiral down a
    fogged tunnel; the camera travels with the scroll and ends on "Your brand, next." with a button.
    One three.js canvas, cards drawn as canvas textures. Built when the section comes near.
-   PLACEHOLDER: the cards mirror the sample projects on the Work page. When real project images
+   The cards mirror the real projects on the Work page (keep WORK in sync with app/work/page.tsx). When real project images
    exist, draw them into the card art (cardTexture) instead of the gradients. */
 import { useLayoutEffect, useRef } from 'react';
 import * as THREE from 'three';
