@@ -1,6 +1,7 @@
 // Ported from ../work.html by scripts/html2jsx.mjs. Edit freely; re-running the script overwrites it.
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
+import ResultsChart from '@/components/motion/ResultsChart';
 import ShaderBackdrop from '@/components/three/ShaderBackdrop';
 import WorkTunnel from '@/components/three/WorkTunnel';
 
@@ -35,15 +36,18 @@ export default function WorkPage() {
               <div>
                 <span className="eyebrow">Featured case study</span>
                 <h2 className="h2 mt-2" data-split="">Krishi Saathi &amp; Shetkari Gyaan: two channels, <span className="serif">monetised.</span></h2>
-                <p className="lead mt-2" data-reveal="">Two faceless YouTube channels on farming and AI. We built the content strategy and produced the videos, growing both past 50k subscribers each and into monetisation.</p>
+                <p className="lead mt-2" data-reveal="">Two faceless YouTube channels on farming and AI. We built the content strategy and produced the videos: Krishi Saathi now has 43k subscribers and Shetkari Gyaan 58.9k, and both are monetised.</p>
                 <div className="results" data-reveal-group="">
-                  <div><strong>50k+</strong><span>Subscribers per channel</span></div>
+                  <div><strong>58.9k</strong><span>Shetkari Gyaan subscribers</span></div>
                   <div><strong>100k+</strong><span>Subscribers combined</span></div>
                   <div><strong>2</strong><span>Channels monetised</span></div>
                 </div>
               </div>
             </div>
           </section>
+
+          {/* 06 Results that draw themselves: real YouTube Studio figures for the featured case */}
+          <ResultsChart />
 
           <section className="section section--tight" data-filter-scope="">
             <div className="container">
@@ -73,8 +77,8 @@ export default function WorkPage() {
               </div>
 
               <div className="work-index">
-                <a className="work-row" href="/contact/" data-preview="lime" data-cats="social video"><span className="mono muted">01</span><h3>Krishi Saathi</h3><span className="muted">YouTube growth &amp; content</span><span className="muted">Social · Video</span><span className="mono">50k+ subs</span></a>
-                <a className="work-row" href="/contact/" data-preview="teal" data-cats="social video"><span className="mono muted">02</span><h3>Shetkari Gyaan</h3><span className="muted">YouTube growth &amp; content</span><span className="muted">Social · Video</span><span className="mono">50k+ subs</span></a>
+                <a className="work-row" href="/contact/" data-preview="lime" data-cats="social video"><span className="mono muted">01</span><h3>Krishi Saathi</h3><span className="muted">YouTube growth &amp; content</span><span className="muted">Social · Video</span><span className="mono">43k subs</span></a>
+                <a className="work-row" href="/contact/" data-preview="teal" data-cats="social video"><span className="mono muted">02</span><h3>Shetkari Gyaan</h3><span className="muted">YouTube growth &amp; content</span><span className="muted">Social · Video</span><span className="mono">58.9k subs</span></a>
                 <a className="work-row" href="/contact/" data-preview="violet" data-cats="social"><span className="mono muted">03</span><h3>PNX</h3><span className="muted">Instagram growth</span><span className="muted">Social</span><span className="mono">700K+ views</span></a>
                 <a className="work-row" href="/contact/" data-preview="ocean" data-cats="web"><span className="mono muted">04</span><h3>Nursing Level Up</h3><span className="muted">Course &amp; test website</span><span className="muted">Web</span><span className="mono">800+ daily users</span></a>
                 <a className="work-row" href="/contact/" data-preview="ember" data-cats="web seo"><span className="mono muted">05</span><h3>Rahul Deluxe</h3><span className="muted">Hotel website &amp; SEO</span><span className="muted">Web · SEO</span><span className="mono">Website + SEO</span></a>

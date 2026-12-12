@@ -42,7 +42,7 @@ export default function ServicesPage() {
                 <div className="svc-item" id="youtube" data-acc-item="">
                   <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">02</span><span className="svc-item__title">YouTube channel growth</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>Faceless and creator-led channels built to grow and get monetised. Our own work includes two farming channels past 50k subscribers each.</p>
+                    <p>Faceless and creator-led channels built to grow and get monetised. Our own work includes two farming channels with 100k+ subscribers combined.</p>
                     <ul><li>Channel strategy &amp; niche research</li><li>Scripting &amp; voiceover</li><li>Video editing &amp; thumbnails</li><li>YouTube SEO: titles, tags &amp; descriptions</li><li>Shorts repurposing</li></ul>
                   </div></div>
                 </div>

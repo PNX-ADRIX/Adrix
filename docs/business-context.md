@@ -65,8 +65,8 @@ Only these facts may be used on the site. Do not invent numbers.
 
 | Client | What Adrix did | Results |
 |---|---|---|
-| **Krishi Saathi** | Social content and strategy for a faceless YouTube channel on agriculture and AI | 50k+ subscribers, monetised |
-| **Shetkari Gyaan** | Same as above, a second faceless agri/AI channel | 50k+ subscribers, monetised (100k+ combined with Krishi Saathi) |
+| **Krishi Saathi** | Social content and strategy for a faceless YouTube channel on agriculture and AI | 43.0k subscribers, 379 videos, monetised (YouTube Studio, Dec 2026) |
+| **Shetkari Gyaan** | Same as above, a second faceless agri/AI channel | 58.9k subscribers, 190 videos, 4.0M views and 1.7M unique viewers in 90 days, 44.8k watch hours, 64.5% returning viewers, monetised. 101.9k combined with Krishi Saathi |
 | **PNX** (pnx.services) | Instagram growth. PNX offers multiple services and runs a solar business | 1K+ followers in 3 days; 700K–800K views on the dashboard |
 | **Nursing Level Up** | Designed and built a course and daily-test website | 800+ daily users |
 | **Rahul Deluxe** | Hotel website plus SEO for the site and business | More customers; ranking among the city's best hotels (no numbers) |

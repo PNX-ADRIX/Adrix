@@ -27,11 +27,11 @@ export const CAT_LABEL: Record<Post['cat'], string> = {
 export const POSTS: Post[] = [
   {
     slug: 'krishi-saathi-youtube-growth',
-    title: 'How Krishi Saathi grew past 50k subscribers as a faceless farming channel',
-    excerpt: 'No presenter, no studio. A clear niche, a steady content plan and videos farmers actually want to watch took Krishi Saathi past 50k subscribers and into monetisation.',
+    title: 'How Krishi Saathi grew to 43k subscribers as a faceless farming channel',
+    excerpt: 'No presenter, no studio. A clear niche, a steady content plan and videos farmers actually want to watch took Krishi Saathi to 43,000 subscribers and into monetisation.',
     cat: 'youtube', label: 'YouTube', art: 'lime', word: 'krishi', minutes: 5,
     body: [
-      ['p', 'Krishi Saathi is a faceless YouTube channel about agriculture and AI. There is no presenter on camera, so every video has to earn attention through its topic, script and editing alone. Adrix built the content strategy and the social media plan behind it, and the channel has now passed 50,000 subscribers and is monetised.'],
+      ['p', 'Krishi Saathi is a faceless YouTube channel about agriculture and AI. There is no presenter on camera, so every video has to earn attention through its topic, script and editing alone. Adrix built the content strategy and the social media plan behind it, and the channel now has 43,000 subscribers, 379 videos and is monetised.'],
       ['h', 'Start with the farmer, not the algorithm'],
       ['p', 'The audience is practical. They want to know what to plant, how to protect a crop, which scheme applies to them and how new tools can save time or money. So every video idea started from a question a farmer would actually ask, then we worked out how to answer it clearly in the first minute.'],
       ['h', 'Why faceless works for this niche'],
@@ -52,10 +52,10 @@ export const POSTS: Post[] = [
   {
     slug: 'shetkari-gyaan-monetised-channel',
     title: 'Shetkari Gyaan: turning farming knowledge into a monetised YouTube channel',
-    excerpt: 'Shetkari Gyaan shares practical farming knowledge with a growing audience. With a content strategy from Adrix, it has passed 50k subscribers and is now monetised.',
+    excerpt: 'Shetkari Gyaan shares practical farming knowledge with a growing audience. With a content strategy from Adrix, it has 58.9k subscribers, 4 million views in 90 days and is monetised.',
     cat: 'youtube', label: 'YouTube', art: 'teal', word: 'shetkari', minutes: 4,
     body: [
-      ['p', 'Shetkari Gyaan means "farmer’s knowledge", and that is exactly what the channel delivers. It is a faceless YouTube channel on agriculture and AI, run alongside Krishi Saathi with the same system. Adrix created the content and the strategy to grow it, and Shetkari Gyaan has now crossed 50,000 subscribers and is monetised.'],
+      ['p', 'Shetkari Gyaan means "farmer’s knowledge", and that is exactly what the channel delivers. It is a faceless YouTube channel on agriculture and AI, run alongside Krishi Saathi with the same system. Adrix created the content and the strategy to grow it, and Shetkari Gyaan now has 58,900 subscribers and is monetised. In the last 90 days alone its videos were watched 4 million times by 1.7 million people.'],
       ['h', 'Same system, its own voice'],
       ['p', 'Running two channels in the same niche only works if each one has a clear identity. We gave Shetkari Gyaan its own topics, titles and visual style, so the channels help each other grow instead of competing for the same viewers.'],
       ['h', 'What we focus on every month'],

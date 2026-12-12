@@ -129,7 +129,7 @@ export default function HomePage() {
                   <a className="stack-card__inner" href="/work/" data-cursor-label="View case" style={{ position: 'relative' } as CSSProperties}>
                     <div className="stack-card__info">
                       <div><div className="stack-card__meta mono"><span>Krishi Saathi &amp; Shetkari Gyaan</span><span>YouTube</span></div><h3 className="stack-card__title">Two farming channels, both monetised</h3><p className="muted">Content strategy and production for two faceless YouTube channels on agriculture and AI.</p></div>
-                      <div className="stack-card__results"><div><strong>50k+</strong><span>Subscribers per channel</span></div><div><strong>2</strong><span>Channels monetised</span></div></div>
+                      <div className="stack-card__results"><div><strong>100k+</strong><span>Subscribers combined</span></div><div><strong>2</strong><span>Channels monetised</span></div></div>
                     </div>
                     <div className="art art--lime"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">krishi</div></div>
                     <div className="stack-card__shade"></div>
