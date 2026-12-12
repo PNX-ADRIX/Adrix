@@ -602,6 +602,7 @@ body::after {
 .member__photo .art__word { font-size: clamp(3rem, 6vw, 5.5rem); left: 8%; bottom: 6%; }
 .member__photo .art__inner { filter: grayscale(0.2); transition: transform 1s var(--ease), filter 0.6s; }
 .member:hover .art__inner { transform: scale(1.06); filter: grayscale(0); }
+.member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .member h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; margin-top: 1rem; }
 .member p { color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 1000px) { .team-grid { grid-template-columns: 1fr 1fr; } }
@@ -830,3 +831,14 @@ html.js:not(.entered) :is([data-hero-split], [data-hero-fade]) { opacity: 0; }
 .tunnel__hud { position: absolute !important; left: 0; right: 0; top: clamp(5.5rem, 12vh, 7rem); z-index: 1; display: flex; justify-content: space-between; pointer-events: none; }
 .tunnel__end { position: absolute; left: 50%; bottom: clamp(5.5rem, 13vh, 8rem); z-index: 2; transform: translateX(-50%); opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .fly__world-bg { animation: none; } .tunnel__end { opacity: 1; visibility: visible; } }
+
+/* Legal pages (privacy, terms) */
+.legal__summary { padding: 1.4rem 1.6rem; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: var(--radius); background: rgba(255,255,255,.03); }
+.legal__toc { margin: 2.5rem 0 1rem; }
+.legal__toc ol { display: grid; gap: .35rem; margin-top: .6rem; font-size: 1rem; }
+.legal__toc a { color: var(--ink-2); text-decoration: none; }
+.legal__toc a:hover { color: var(--accent); }
+.legal__section { scroll-margin-top: 6rem; }
+.legal a { color: var(--accent); }
+.legal table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 1.3rem 0; }
+.legal th, .legal td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); vertical-align: top; }

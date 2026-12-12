@@ -21,18 +21,13 @@ const ART: Record<string, Art> = {
 };
 // [word on the art, name, what we did, disciplines, art]
 const WORK: [string, string, string, string, string][] = [
-  ['solace', 'Solace Skin', 'Rebrand & paid social', 'Brand · Performance', 'rose'],
-  ['orbital', 'Orbital', 'B2B brand & website', 'Brand · Web', 'ocean'],
-  ['verve', 'Verve Athletics', 'Creator program & film', 'Social · Video', 'lime'],
-  ['monarch', 'Monarch Foods', 'E-commerce & SEO', 'Web · SEO', 'ember'],
-  ['halcyon', 'Halcyon', 'Identity system', 'Brand', 'violet'],
-  ['nimbus', 'Nimbus Labs', 'Organic & paid search', 'SEO · Performance', 'teal'],
-  ['fieldhouse', 'Fieldhouse', 'Paid social & UGC', 'Performance · Social', 'sand'],
-  ['parallel', 'Parallel', 'Global brand film', 'Brand · Video', 'mono'],
-  ['lumen', 'Lumen & Co', 'Portfolio website', 'Web', 'violet'],
-  ['kiln', 'Kiln Coffee', 'Brand & social launch', 'Social · Brand', 'ember'],
-  ['arcadia', 'Arcadia Hotels', 'Direct-booking engine', 'Web · Performance', 'ocean'],
-  ['northpeak', 'Northpeak', 'Outdoor campaign film', 'Video', 'teal'],
+  ['krishi', 'Krishi Saathi', 'YouTube growth & content', 'Social · Video', 'lime'],
+  ['shetkari', 'Shetkari Gyaan', 'YouTube growth & content', 'Social · Video', 'teal'],
+  ['pnx', 'PNX', 'Instagram growth', 'Social', 'violet'],
+  ['nursing', 'Nursing Level Up', 'Course & test website', 'Web', 'ocean'],
+  ['rahul', 'Rahul Deluxe', 'Hotel website & SEO', 'Web · SEO', 'ember'],
+  ['teravolt', 'Teravolt Solar', 'Instagram growth', 'Social', 'sand'],
+  ['mahalaxmi', 'Mahalaxmi Infra', 'Real estate marketing', 'Performance', 'rose'],
 ];
 
 const rr = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
@@ -82,7 +77,7 @@ export default function WorkTunnel() {
     const total = el.querySelector<HTMLElement>('.tunnel__total')!;
     const end = el.querySelector<HTMLElement>('.tunnel__end')!;
     const narrow = () => innerWidth < 760;
-    const N = narrow() ? 8 : WORK.length, GAP = 420;
+    const N = WORK.length, GAP = 420;
     total.textContent = String(N).padStart(2, '0');
 
     let target = env.reduce ? 1 : 0;
@@ -186,7 +181,7 @@ export default function WorkTunnel() {
     <section ref={sec} className="scene-pin tunnel" aria-label="Fly through our work">
       <div className="tunnel__canvas" aria-hidden="true"></div>
       <div className="container tunnel__hud">
-        <span className="mono"><span className="tunnel__count">01</span> / <span className="tunnel__total">12</span></span>
+        <span className="mono"><span className="tunnel__count">01</span> / <span className="tunnel__total">{String(WORK.length).padStart(2, '0')}</span></span>
         <span className="mono muted">Selected work</span>
       </div>
       <div className="tunnel__end">

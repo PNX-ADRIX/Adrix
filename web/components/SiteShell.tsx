@@ -239,12 +239,12 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               <li><a href="/contact/">Contact</a></li>
             </ul></div>
             <div className="footer__col"><h4>Services</h4><ul>
-              <li><a href="/services/#brand">Brand strategy</a></li>
-              <li><a href="/services/#performance">Performance media</a></li>
-              <li><a href="/services/#social">Social &amp; content</a></li>
-              <li><a href="/services/#web">Web &amp; CRO</a></li>
+              <li><a href="/services/#social">Social media</a></li>
+              <li><a href="/services/#youtube">YouTube growth</a></li>
+              <li><a href="/services/#performance">Performance marketing</a></li>
+              <li><a href="/services/#web">Websites</a></li>
               <li><a href="/services/#seo">SEO</a></li>
-              <li><a href="/services/#video">Video &amp; motion</a></li>
+              <li><a href="/services/#leads">Lead generation</a></li>
             </ul></div>
             <div className="footer__col"><h4>Say hello</h4><ul>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
@@ -256,7 +256,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         <div className="footer__wordmark" aria-hidden="true"><Logo /></div>
         <div className="container footer__bottom">
           <span>© <span data-year="" /> Adrix. All rights reserved.</span>
-          <span>Brand · Performance · Content</span>
+          <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></span>
           <a href="#main">Back to top ↑</a>
         </div>
       </footer>

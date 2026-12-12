@@ -21,7 +21,7 @@ export default function AboutPage() {
               <h1 className="h1 page-hero__title" data-hero-split="">A studio of <span className="serif">makers</span> who are obsessed with growth.</h1>
               <div className="page-hero__meta">
                 <p className="lead" data-hero-fade="">We started Adrix because brands kept choosing between agencies that make beautiful things and agencies that make numbers go up. We refused to choose.</p>
-                <span className="mono muted" data-hero-fade="">Independent · Remote-first · Since 2019</span>
+                <span className="mono muted" data-hero-fade="">Independent · Remote-first · Since 2025</span>
               </div>
             </div>
           </section>
@@ -43,14 +43,14 @@ export default function AboutPage() {
             <div className="art art--ember" style={{ aspectRatio: '21/9', borderRadius: 'var(--radius)' } as CSSProperties} data-clip-reveal=""><div className="art__inner" data-parallax="10"></div><div className="art__shape"></div><div className="art__word" style={{ fontSize: 'clamp(4rem,14vw,14rem)' } as CSSProperties}>we make.</div></div>
           </section>
 
-          {/* PLACEHOLDER stats */}
+          {/* Real numbers from Adrix (Dec 2026) */}
           <section className="section">
             <div className="container">
               <div className="stats" data-reveal-group="">
-                <div className="stat"><div className="stat__num"><span data-count="32">32</span></div><p className="stat__label">Specialists across 9 time zones</p></div>
-                <div className="stat"><div className="stat__num"><span data-count="140">140</span><sup>+</sup></div><p className="stat__label">Brands partnered with</p></div>
-                <div className="stat"><div className="stat__num"><span data-count="18">18</span></div><p className="stat__label">Industry awards &amp; mentions</p></div>
-                <div className="stat"><div className="stat__num"><span data-count="7">7</span></div><p className="stat__label">Years building brands</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="8">8</span><sup>+</sup></div><p className="stat__label">Specialists based in Nagpur</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="15">15</span><sup>+</sup></div><p className="stat__label">Brands partnered with</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="86">86</span><sup>%</sup></div><p className="stat__label">Of clients renew after their first year</p></div>
+                <div className="stat"><div className="stat__num"><span>2025</span></div><p className="stat__label">The year Adrix began</p></div>
               </div>
             </div>
           </section>
@@ -70,7 +70,7 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* Team (PLACEHOLDER names & roles — replace with your real team and photos) */}
+          {/* Team: photos go in public/assets/team/<name>.jpg (3:4, 900x1200) */}
           <section className="section section--line">
             <div className="container">
               <div className="section-head">
@@ -78,14 +78,12 @@ export default function AboutPage() {
                 <a className="btn" href="/contact/"><span className="btn__label"><span data-text="Join the team">Join the team</span></span><span className="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M18 6H8.5M18 6v9.5" /></svg></span></a>
               </div>
               <div className="team-grid" data-reveal-group="">
-                <div className="member"><div className="member__photo art art--ember"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">AR</div></div><h3>Founder Name</h3><p>Founder &amp; CEO</p></div>
-                <div className="member"><div className="member__photo art art--violet"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">SK</div></div><h3>Team Member</h3><p>Executive Creative Director</p></div>
-                <div className="member"><div className="member__photo art art--ocean"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">JM</div></div><h3>Team Member</h3><p>Head of Performance</p></div>
-                <div className="member"><div className="member__photo art art--lime"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">NP</div></div><h3>Team Member</h3><p>Brand Strategy Lead</p></div>
-                <div className="member"><div className="member__photo art art--teal"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">EL</div></div><h3>Team Member</h3><p>Design Director</p></div>
-                <div className="member"><div className="member__photo art art--rose"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">OV</div></div><h3>Team Member</h3><p>Head of Social &amp; Content</p></div>
-                <div className="member"><div className="member__photo art art--mono"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">DT</div></div><h3>Team Member</h3><p>Lead Developer</p></div>
-                <div className="member"><div className="member__photo art art--sand"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">MB</div></div><h3>Team Member</h3><p>SEO Director</p></div>
+                <div className="member"><div className="member__photo art art--ember"><div className="art__inner"><img src="/assets/team/animesh-tajne.jpg" alt="Animesh Tajne, Founder and CEO of Adrix" loading="lazy" /></div></div><h3>Animesh Tajne</h3><p>Founder &amp; CEO</p></div>
+                <div className="member"><div className="member__photo art art--violet"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">VR</div></div><h3>Vaishnav Raut</h3><p>Co-founder</p></div>
+                <div className="member"><div className="member__photo art art--ocean"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">AB</div></div><h3>Ayush Bisen</h3><p>Chief Operating Officer</p></div>
+                <div className="member"><div className="member__photo art art--lime"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">SK</div></div><h3>Sanket Kharche</h3><p>Business Development Manager</p></div>
+                <div className="member"><div className="member__photo art art--teal"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">AU</div></div><h3>Anshul Uparikar</h3><p>Technology Lead</p></div>
+                <div className="member"><div className="member__photo art art--rose"><div className="art__inner"></div><div className="art__shape"></div><div className="art__word">DW</div></div><h3>Dhanesh Wahane</h3><p>SEO Specialist</p></div>
               </div>
             </div>
           </section>
@@ -95,25 +93,8 @@ export default function AboutPage() {
             <div className="container">
               <div className="section-head"><div><span className="eyebrow">Milestones</span><h2 className="h2" data-split="">How we <span className="serif">got</span> here.</h2></div></div>
               <div className="timeline" data-reveal-group="">
-                <div className="timeline__row"><span className="timeline__year">2019</span><h3>Adrix is founded</h3><p>Two founders, one client and a promise to make creative accountable.</p></div>
-                <div className="timeline__row"><span className="timeline__year">2021</span><h3>Performance team launches</h3><p>We bring media buying in-house so creative and media share one brain.</p></div>
-                <div className="timeline__row"><span className="timeline__year">2023</span><h3>Studio &amp; film unit</h3><p>Video, motion and 3D production join the team to feed the testing engine.</p></div>
-                <div className="timeline__row"><span className="timeline__year">2025</span><h3>100th brand partner</h3><p>A milestone year with our biggest launches and first global accounts.</p></div>
+                <div className="timeline__row"><span className="timeline__year">2025</span><h3>Adrix is founded</h3><p>Founded on one promise: make creative accountable.</p></div>
                 <div className="timeline__row"><span className="timeline__year">Now</span><h3>Building what's next</h3><p>AI-assisted creative testing, AI-search visibility and brands built to last.</p></div>
-              </div>
-            </div>
-          </section>
-
-          {/* Awards (PLACEHOLDER) */}
-          <section className="section section--line">
-            <div className="container split">
-              <div><span className="eyebrow">Recognition</span><h2 className="h2 mt-2" data-split="">Nice things<br /><span className="serif">people</span> said.</h2></div>
-              <div className="awards" data-reveal-group="">
-                <div className="award"><span>Site of the Day</span><span>Web design award</span><span>2026</span></div>
-                <div className="award"><span>Best Performance Campaign</span><span>Digital marketing awards</span><span>2025</span></div>
-                <div className="award"><span>Brand Identity Shortlist</span><span>Design awards</span><span>2025</span></div>
-                <div className="award"><span>Agency to Watch</span><span>Industry press</span><span>2024</span></div>
-                <div className="award"><span>Best Use of Social</span><span>Social media awards</span><span>2024</span></div>
               </div>
             </div>
           </section>

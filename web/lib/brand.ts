@@ -9,10 +9,12 @@ export const LOGO_GRADIENT = {
 };
 
 export const EMAIL = 'work.adrix@gmail.com';
+// WhatsApp for booking calls: international format, digits only (+91 7620 320 213)
+export const WHATSAPP = '917620320213';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Adrix, I'd like to book a discovery call.")}`;
 
-// NEWSLETTER: paste your Mailchimp embedded-form action URL between the quotes.
-// Mailchimp → Audience → Signup forms → Embedded forms → copy the <form action="..."> URL.
-export const MAILCHIMP_URL = '';
+// NEWSLETTER: Mailchimp embedded-form action URL (Audience → Signup forms → Embedded forms).
+export const MAILCHIMP_URL = 'https://gmail.us7.list-manage.com/subscribe/post?u=412c1eda6b75d2e4010ac29f3&id=84aa933157&f_id=00029be0f0';
 
 export type NavItem = { href: string; label: string; key: string };
 export const NAV: NavItem[] = [
@@ -24,10 +26,9 @@ export const NAV: NavItem[] = [
   { href: '/blog/', label: 'Insights', key: 'blog' },
 ];
 export const SOCIALS = [
-  { href: 'https://instagram.com/', label: 'Instagram' },
-  { href: 'https://linkedin.com/', label: 'LinkedIn' },
-  { href: 'https://x.com/', label: 'X' },
-  { href: 'https://behance.net/', label: 'Behance' },
+  { href: 'https://www.instagram.com/adrix.creatives/', label: 'Instagram' },
+  { href: 'https://www.linkedin.com/company/adrix.creation/', label: 'LinkedIn' },
+  { href: 'https://www.behance.net/adrixtajne', label: 'Behance' },
 ];
 
 /** Which nav key a pathname belongs to (/post/ counts as the blog). */
@@ -35,3 +36,6 @@ export function navKey(pathname: string) {
   const seg = pathname.split('/').filter(Boolean)[0] || 'home';
   return seg === 'post' ? 'blog' : seg;
 }
+
+// Google Tag Manager container (analytics). Set to '' to turn tracking off.
+export const GTM_ID = 'GTM-P2PL4HHK';

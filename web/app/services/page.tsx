@@ -4,7 +4,7 @@ import ShaderBackdrop from '@/components/three/ShaderBackdrop';
 
 export const metadata: Metadata = {
   title: "Services — Adrix",
-  description: "Brand strategy, performance media, social & content, web design & CRO, SEO, and video & motion: one integrated growth team.",
+  description: "Social media management, YouTube growth, performance marketing, lead generation, websites, SEO, influencer marketing, branding and video, from one team in Nagpur.",
 };
 
 export default function ServicesPage() {
@@ -32,46 +32,67 @@ export default function ServicesPage() {
           <section className="section section--tight">
             <div className="container">
               <div className="svc-list" data-accordion="single">
-                <div className="svc-item" id="brand" data-acc-item="" data-open="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">01</span><span className="svc-item__title">Brand strategy &amp; identity</span><span className="plus" aria-hidden="true"></span></button>
+                <div className="svc-item" id="social" data-acc-item="" data-open="">
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">01</span><span className="svc-item__title">Social media management</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>We define what makes you different, then make it impossible to miss. Research-led positioning, a story your team can repeat, and a visual identity built as a flexible system, not a single logo file.</p>
-                    <ul><li>Brand audit &amp; customer research</li><li>Positioning &amp; messaging framework</li><li>Naming &amp; verbal identity</li><li>Logo, type, color &amp; motion system</li><li>Brand guidelines &amp; templates</li></ul>
+                    <p>Consistent, on-brand content that grows a real audience. We plan the calendar, design the posts, edit the reels and look after your page every day.</p>
+                    <ul><li>Content strategy &amp; monthly calendar</li><li>Post design &amp; reel editing</li><li>Captions, hashtags &amp; profile optimisation</li><li>Community &amp; DM management</li><li>Monthly growth reports</li></ul>
+                  </div></div>
+                </div>
+                <div className="svc-item" id="youtube" data-acc-item="">
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">02</span><span className="svc-item__title">YouTube channel growth</span><span className="plus" aria-hidden="true"></span></button>
+                  <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
+                    <p>Faceless and creator-led channels built to grow and get monetised. Our own work includes two farming channels past 50k subscribers each.</p>
+                    <ul><li>Channel strategy &amp; niche research</li><li>Scripting &amp; voiceover</li><li>Video editing &amp; thumbnails</li><li>YouTube SEO: titles, tags &amp; descriptions</li><li>Shorts repurposing</li></ul>
                   </div></div>
                 </div>
                 <div className="svc-item" id="performance" data-acc-item="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">02</span><span className="svc-item__title">Performance media</span><span className="plus" aria-hidden="true"></span></button>
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">03</span><span className="svc-item__title">Performance marketing</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>Full-funnel paid media managed against the numbers that matter: contribution margin, CAC payback and pipeline. Creative testing is built into every account.</p>
-                    <ul><li>Meta, TikTok, Snap &amp; Pinterest ads</li><li>Google Search, Shopping, PMax &amp; YouTube</li><li>LinkedIn &amp; B2B demand gen</li><li>Creative testing frameworks</li><li>Attribution, MMM &amp; incrementality</li></ul>
+                    <p>Paid ads on Meta and Google managed against the numbers that matter to you: leads, sales and cost per result.</p>
+                    <ul><li>Meta (Facebook &amp; Instagram) ads</li><li>Google Search, Display &amp; YouTube ads</li><li>Ad creatives &amp; testing</li><li>Pixel, conversion &amp; lead tracking</li><li>Weekly optimisation &amp; reporting</li></ul>
                   </div></div>
                 </div>
-                <div className="svc-item" id="social" data-acc-item="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">03</span><span className="svc-item__title">Social &amp; content</span><span className="plus" aria-hidden="true"></span></button>
+                <div className="svc-item" id="leads" data-acc-item="">
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">04</span><span className="svc-item__title">Lead generation</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>Always-on content that earns attention instead of renting it. Native, fast and on-trend, with a creator network to scale what works.</p>
-                    <ul><li>Social strategy &amp; content calendars</li><li>Short-form video &amp; UGC production</li><li>Influencer &amp; creator programs</li><li>Community management</li><li>Social listening &amp; reporting</li></ul>
+                    <p>Campaigns built to fill your sales pipeline, from real estate projects to solar installs, with leads delivered straight to your team.</p>
+                    <ul><li>Lead-form &amp; WhatsApp campaigns</li><li>Landing pages that convert</li><li>Lead qualification &amp; follow-up flows</li><li>CRM &amp; sheet integration</li><li>Cost-per-lead tracking</li></ul>
                   </div></div>
                 </div>
                 <div className="svc-item" id="web" data-acc-item="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">04</span><span className="svc-item__title">Web design &amp; CRO</span><span className="plus" aria-hidden="true"></span></button>
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">05</span><span className="svc-item__title">Website design &amp; development</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>Sites and landing pages that look award-worthy and convert like a direct-response page. Built fast, accessible and easy for your team to update.</p>
-                    <ul><li>UX research &amp; information architecture</li><li>UI &amp; motion design</li><li>Webflow, Shopify &amp; headless builds</li><li>Landing page systems</li><li>A/B testing &amp; CRO programs</li></ul>
+                    <p>Fast, mobile-first websites, from hotel sites to course and test platforms. Built in WordPress or Next.js and easy for your team to update.</p>
+                    <ul><li>UI design in Figma</li><li>WordPress &amp; Next.js builds</li><li>Course, booking &amp; test platforms</li><li>Landing pages</li><li>Domain, hosting &amp; deployment setup</li></ul>
                   </div></div>
                 </div>
                 <div className="svc-item" id="seo" data-acc-item="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">05</span><span className="svc-item__title">SEO &amp; content marketing</span><span className="plus" aria-hidden="true"></span></button>
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">06</span><span className="svc-item__title">SEO &amp; local search</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>Search that compounds. Technical foundations, topical authority and content built to be cited by Google and by AI assistants.</p>
-                    <ul><li>Technical SEO audits &amp; fixes</li><li>Keyword &amp; topic strategy</li><li>Editorial content production</li><li>Digital PR &amp; link earning</li><li>AI search (GEO) visibility</li></ul>
+                    <p>Rank on Google in your city and your niche. Technical fixes, Google Business Profile and content that brings in customers.</p>
+                    <ul><li>Technical SEO audits &amp; fixes</li><li>Keyword research (Semrush &amp; Google tools)</li><li>Google Business Profile optimisation</li><li>On-page SEO &amp; content</li><li>Search Console &amp; Analytics reporting</li></ul>
+                  </div></div>
+                </div>
+                <div className="svc-item" id="influencer" data-acc-item="">
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">07</span><span className="svc-item__title">Influencer marketing</span><span className="plus" aria-hidden="true"></span></button>
+                  <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
+                    <p>The right creators for your brand and budget, from local micro-influencers to bigger names, with every collaboration tracked.</p>
+                    <ul><li>Creator search &amp; shortlisting</li><li>Outreach &amp; negotiation</li><li>Campaign briefs &amp; approvals</li><li>UGC content for ads</li><li>Reach &amp; results reporting</li></ul>
+                  </div></div>
+                </div>
+                <div className="svc-item" id="brand" data-acc-item="">
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">08</span><span className="svc-item__title">Branding &amp; design</span><span className="plus" aria-hidden="true"></span></button>
+                  <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
+                    <p>A look your customers remember, from a new logo to everyday post templates your team can reuse.</p>
+                    <ul><li>Logo &amp; visual identity</li><li>Colours, fonts &amp; brand guide</li><li>Social media templates</li><li>Brochures, flyers &amp; print</li><li>Packaging &amp; signage design</li></ul>
                   </div></div>
                 </div>
                 <div className="svc-item" id="video" data-acc-item="">
-                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">06</span><span className="svc-item__title">Video &amp; motion</span><span className="plus" aria-hidden="true"></span></button>
+                  <button className="svc-item__head" data-acc-trigger=""><span className="svc-item__num">09</span><span className="svc-item__title">Video production &amp; editing</span><span className="plus" aria-hidden="true"></span></button>
                   <div className="svc-item__body" data-acc-body=""><div className="svc-item__content"><span></span>
-                    <p>From scroll-stopping ad variants to cinematic brand films. Concept, production, edit and motion design, all in-house.</p>
-                    <ul><li>Ad creative at scale</li><li>Brand &amp; launch films</li><li>Motion graphics &amp; 3D</li><li>Product &amp; explainer videos</li><li>Photography &amp; art direction</li></ul>
+                    <p>Reels, ads and brand videos edited in Premiere Pro and CapCut, made to stop the scroll.</p>
+                    <ul><li>Reels &amp; short-form video</li><li>Ad videos &amp; product demos</li><li>Motion graphics</li><li>Shoot planning &amp; direction</li><li>Subtitles &amp; voiceover</li></ul>
                   </div></div>
                 </div>
               </div>
@@ -79,9 +100,9 @@ export default function ServicesPage() {
           </section>
 
           {/* Tools marquee */}
-          <div className="marquee marquee--logos" data-speed="0.5" aria-label="Platforms we work with">
+          <div className="marquee marquee--logos" data-speed="0.5" aria-label="Tools we use">
             <div className="marquee__track"><div className="marquee__group">
-              <span className="marquee__item">Meta</span><span className="marquee__item">Google Ads</span><span className="marquee__item">TikTok</span><span className="marquee__item">LinkedIn</span><span className="marquee__item">Shopify</span><span className="marquee__item">Webflow</span><span className="marquee__item">HubSpot</span><span className="marquee__item">Klaviyo</span><span className="marquee__item">GA4</span><span className="marquee__item">Figma</span>
+              <span className="marquee__item">Canva</span><span className="marquee__item">Figma</span><span className="marquee__item">Photoshop</span><span className="marquee__item">Premiere Pro</span><span className="marquee__item">CapCut</span><span className="marquee__item">Meta Ads Manager</span><span className="marquee__item">Google Ads</span><span className="marquee__item">Meta Business Suite</span><span className="marquee__item">WordPress</span><span className="marquee__item">Next.js</span><span className="marquee__item">Semrush</span><span className="marquee__item">Google Search Console</span><span className="marquee__item">Google Analytics</span><span className="marquee__item">Google Business Profile</span><span className="marquee__item">Buffer</span>
             </div></div>
           </div>
 
@@ -119,10 +140,10 @@ export default function ServicesPage() {
                 <div><span className="eyebrow">Industries</span><h2 className="h2" data-split="">Where we've<br /><span className="serif">done it</span> before.</h2></div>
               </div>
               <div className="grid-4" data-reveal-group="">
-                <div className="card spotlight"><h3>DTC &amp; e-commerce</h3><p>Beauty, fashion, food &amp; beverage, wellness and home.</p></div>
-                <div className="card spotlight"><h3>SaaS &amp; tech</h3><p>B2B platforms, fintech, AI products and developer tools.</p></div>
-                <div className="card spotlight"><h3>Hospitality</h3><p>Hotels, restaurants, travel and experiences.</p></div>
-                <div className="card spotlight"><h3>Health &amp; education</h3><p>Clinics, edtech, coaching and professional services.</p></div>
+                <div className="card spotlight"><h3>Agriculture &amp; AI content</h3><p>Farming channels, agri brands and AI-led content.</p></div>
+                <div className="card spotlight"><h3>Real estate &amp; solar</h3><p>Property developers, sales teams and solar businesses.</p></div>
+                <div className="card spotlight"><h3>Hospitality &amp; travel</h3><p>Hotels, tours and travel agencies.</p></div>
+                <div className="card spotlight"><h3>Education</h3><p>Course and test platforms, coaching and edtech.</p></div>
               </div>
             </div>
           </section>

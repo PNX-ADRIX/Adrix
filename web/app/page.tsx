@@ -1,13 +1,15 @@
 // Ported from ../index.html by scripts/html2jsx.mjs. Edit freely; re-running the script overwrites it.
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
+import { POSTS } from '@/lib/posts';
+import { PostCard } from '@/components/PostView';
 import HeroScene from '@/components/three/HeroScene';
 import GlassA from '@/components/three/GlassA';
 import FlyIntoA from '@/components/motion/FlyIntoA';
 
 export const metadata: Metadata = {
   title: "Adrix — Creative & Performance Marketing Agency",
-  description: "Adrix is a creative and performance marketing agency. Brand strategy, paid media, social, content, web and video for brands that refuse to blend in.",
+  description: "Adrix is a creative and performance marketing agency. Social media, YouTube growth, paid ads, websites, SEO and video for brands that refuse to blend in.",
 };
 
 export default function HomePage() {
@@ -24,7 +26,7 @@ export default function HomePage() {
               <div className="container mono">
                 <span data-hero-fade="">Creative × Performance agency</span>
                 <span data-hero-fade="">Working worldwide</span>
-                <span data-hero-fade="">Est. 2019</span>
+                <span data-hero-fade="">Est. 2025</span>
               </div>
             </div>
             <div className="hero__content container">
@@ -49,11 +51,11 @@ export default function HomePage() {
           <FlyIntoA />
 
           {/* ============ CLIENT MARQUEE ============ */}
-          {/* PLACEHOLDER client names — replace with your real clients */}
+          {/* Real clients (Dec 2026) */}
           <div className="marquee marquee--logos" data-speed="0.5" aria-label="Selected clients">
             <div className="marquee__track">
               <div className="marquee__group">
-                <span className="marquee__item">Lumen &amp; Co</span><span className="marquee__item">Orbital</span><span className="marquee__item">Fieldhouse</span><span className="marquee__item">Halcyon</span><span className="marquee__item">Nimbus Labs</span><span className="marquee__item">Verve Athletics</span><span className="marquee__item">Solace Skin</span><span className="marquee__item">Parallel</span><span className="marquee__item">Monarch Foods</span>
+                <span className="marquee__item">Krishi Saathi</span><span className="marquee__item">Shetkari Gyaan</span><span className="marquee__item">PNX</span><span className="marquee__item">Nursing Level Up</span><span className="marquee__item">Teravolt Solar</span><span className="marquee__item">Mahalaxmi Infra</span><span className="marquee__item">Rahul Deluxe</span>
               </div>
             </div>
           </div>
@@ -69,13 +71,13 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            {/* PLACEHOLDER stats — replace with your real numbers */}
+            {/* Real numbers from Adrix (Dec 2026) */}
             <div className="container mt-6">
               <div className="stats" data-reveal-group="">
-                <div className="stat"><div className="stat__num"><span data-count="140">140</span><sup>+</sup></div><p className="stat__label">Brands launched, rebuilt or scaled</p></div>
-                <div className="stat"><div className="stat__num"><span data-count="3.8" data-decimals="1">3.8</span><sup>x</sup></div><p className="stat__label">Average return on ad spend across retainers</p></div>
-                <div className="stat"><div className="stat__num">$<span data-count="62">62</span><sup>M</sup></div><p className="stat__label">Client revenue driven by our campaigns</p></div>
-                <div className="stat"><div className="stat__num"><span data-count="96">96</span><sup>%</sup></div><p className="stat__label">Of clients renew after their first year</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="15">15</span><sup>+</sup></div><p className="stat__label">Brands launched, rebuilt or scaled</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="2.8" data-decimals="1">2.8</span><sup>x</sup></div><p className="stat__label">Average return on ad spend across retainers</p></div>
+                <div className="stat"><div className="stat__num">₹<span data-count="40">40</span><sup>K</sup></div><p className="stat__label">Client revenue driven by our campaigns</p></div>
+                <div className="stat"><div className="stat__num"><span data-count="86">86</span><sup>%</sup></div><p className="stat__label">Of clients renew after their first year</p></div>
               </div>
             </div>
           </section>
@@ -92,12 +94,12 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hscroll__track">
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">01 / Brand</span><h3 className="svc-card__title">Brand strategy &amp; identity</h3><p className="svc-card__desc">Positioning, naming, verbal identity and visual systems that make you the obvious choice.</p></div><div className="svc-card__tags"><span className="tag">Positioning</span><span className="tag">Identity</span><span className="tag">Guidelines</span></div></article>
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">02 / Performance</span><h3 className="svc-card__title">Performance media</h3><p className="svc-card__desc">Paid social, search and programmatic run by buyers obsessed with contribution margin, not vanity metrics.</p></div><div className="svc-card__tags"><span className="tag">Meta</span><span className="tag">Google</span><span className="tag">TikTok</span><span className="tag">LinkedIn</span></div></article>
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">03 / Social</span><h3 className="svc-card__title">Social &amp; content</h3><p className="svc-card__desc">Always-on content, creators and community that build real cultural relevance.</p></div><div className="svc-card__tags"><span className="tag">Organic</span><span className="tag">UGC</span><span className="tag">Influencer</span></div></article>
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">04 / Web</span><h3 className="svc-card__title">Web design &amp; CRO</h3><p className="svc-card__desc">Fast, motion-rich websites and landing pages engineered to convert, then tested to convert more.</p></div><div className="svc-card__tags"><span className="tag">UX/UI</span><span className="tag">Development</span><span className="tag">A/B testing</span></div></article>
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">05 / Search</span><h3 className="svc-card__title">SEO &amp; content marketing</h3><p className="svc-card__desc">Technical SEO, topical authority and AI-search visibility that compounds month after month.</p></div><div className="svc-card__tags"><span className="tag">Technical</span><span className="tag">Content</span><span className="tag">AI search</span></div></article>
-              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">06 / Film</span><h3 className="svc-card__title">Video &amp; motion</h3><p className="svc-card__desc">Ad creative, brand films and motion design built to stop thumbs and carry a story.</p></div><div className="svc-card__tags"><span className="tag">Ads</span><span className="tag">Brand film</span><span className="tag">3D &amp; motion</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">01 / Social</span><h3 className="svc-card__title">Social media management</h3><p className="svc-card__desc">Content calendars, posts and reels that grow a real audience on Instagram and beyond.</p></div><div className="svc-card__tags"><span className="tag">Instagram</span><span className="tag">Reels</span><span className="tag">Community</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">02 / YouTube</span><h3 className="svc-card__title">YouTube channel growth</h3><p className="svc-card__desc">Faceless and creator channels scripted, edited and optimised to grow and get monetised.</p></div><div className="svc-card__tags"><span className="tag">Scripting</span><span className="tag">Editing</span><span className="tag">YouTube SEO</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">03 / Performance</span><h3 className="svc-card__title">Performance marketing</h3><p className="svc-card__desc">Meta and Google Ads run for leads and sales, with every rupee tracked.</p></div><div className="svc-card__tags"><span className="tag">Meta</span><span className="tag">Google</span><span className="tag">Lead gen</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">04 / Web</span><h3 className="svc-card__title">Website design &amp; development</h3><p className="svc-card__desc">Fast WordPress and Next.js websites, from hotel sites to course and test platforms.</p></div><div className="svc-card__tags"><span className="tag">WordPress</span><span className="tag">Next.js</span><span className="tag">Landing pages</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">05 / Search</span><h3 className="svc-card__title">SEO &amp; local search</h3><p className="svc-card__desc">Technical SEO and Google Business Profile work that helps you rank in your city.</p></div><div className="svc-card__tags"><span className="tag">Technical</span><span className="tag">Local</span><span className="tag">Content</span></div></article>
+              <article className="svc-card spotlight"><div className="svc-card__orb"></div><div><span className="svc-card__num">06 / Design</span><h3 className="svc-card__title">Branding &amp; video</h3><p className="svc-card__desc">Logos, post templates and reels edited to stop the scroll.</p></div><div className="svc-card__tags"><span className="tag">Identity</span><span className="tag">Templates</span><span className="tag">Reels</span></div></article>
               <a className="svc-card svc-card--cta" href="/services/" data-cursor-label="Explore"><div><span className="svc-card__num">→ All services</span><h3 className="svc-card__title">Explore every capability</h3><p className="svc-card__desc">Deliverables, timelines and how we work together.</p></div><span className="btn__icon" style={{ width: '4rem', height: '4rem', margin: '0', background: 'var(--bg)', color: 'var(--accent)' } as CSSProperties}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M6 18 18 6M18 6H8.5M18 6v9.5" /></svg></span></a>
             </div>
             <div className="hscroll__progress"><span></span></div>
@@ -112,7 +114,7 @@ export default function HomePage() {
           </div>
 
           {/* ============ SELECTED WORK (stacked) ============ */}
-          {/* PLACEHOLDER case studies — swap names, copy and results for real projects */}
+          {/* Real case studies (Dec 2026) */}
           <section className="section">
             <div className="container">
               <div className="section-head">
@@ -126,40 +128,40 @@ export default function HomePage() {
                 <article className="stack-card">
                   <a className="stack-card__inner" href="/work/" data-cursor-label="View case" style={{ position: 'relative' } as CSSProperties}>
                     <div className="stack-card__info">
-                      <div><div className="stack-card__meta mono"><span>Solace Skin</span><span>2025</span></div><h3 className="stack-card__title">From DTC unknown to sold-out launch</h3><p className="muted">Rebrand, launch campaign and always-on paid social for a clean-skincare challenger.</p></div>
-                      <div className="stack-card__results"><div><strong>4.6x</strong><span>Blended ROAS</span></div><div><strong>+312%</strong><span>Revenue in 6 months</span></div></div>
+                      <div><div className="stack-card__meta mono"><span>Krishi Saathi &amp; Shetkari Gyaan</span><span>YouTube</span></div><h3 className="stack-card__title">Two farming channels, both monetised</h3><p className="muted">Content strategy and production for two faceless YouTube channels on agriculture and AI.</p></div>
+                      <div className="stack-card__results"><div><strong>50k+</strong><span>Subscribers per channel</span></div><div><strong>2</strong><span>Channels monetised</span></div></div>
                     </div>
-                    <div className="art art--rose"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">solace</div></div>
+                    <div className="art art--lime"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">krishi</div></div>
                     <div className="stack-card__shade"></div>
                   </a>
                 </article>
                 <article className="stack-card">
                   <a className="stack-card__inner" href="/work/" data-cursor-label="View case" style={{ position: 'relative' } as CSSProperties}>
                     <div className="stack-card__info">
-                      <div><div className="stack-card__meta mono"><span>Orbital</span><span>2025</span></div><h3 className="stack-card__title">A SaaS brand built for the AI era</h3><p className="muted">Positioning, identity, website and a LinkedIn demand engine for a B2B data platform.</p></div>
-                      <div className="stack-card__results"><div><strong>-48%</strong><span>Cost per demo</span></div><div><strong>2.9x</strong><span>Pipeline growth</span></div></div>
+                      <div><div className="stack-card__meta mono"><span>PNX</span><span>Instagram</span></div><h3 className="stack-card__title">1,000 followers in three days</h3><p className="muted">Instagram growth for a multi-service brand that also runs a solar business.</p></div>
+                      <div className="stack-card__results"><div><strong>1K+</strong><span>Followers in 3 days</span></div><div><strong>700K+</strong><span>Views on the dashboard</span></div></div>
                     </div>
-                    <div className="art art--ocean"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">orbital</div></div>
+                    <div className="art art--violet"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">pnx</div></div>
                     <div className="stack-card__shade"></div>
                   </a>
                 </article>
                 <article className="stack-card">
                   <a className="stack-card__inner" href="/work/" data-cursor-label="View case" style={{ position: 'relative' } as CSSProperties}>
                     <div className="stack-card__info">
-                      <div><div className="stack-card__meta mono"><span>Verve Athletics</span><span>2024</span></div><h3 className="stack-card__title">Turning a running club into a movement</h3><p className="muted">Creator program, TikTok-first content and a launch film for a performance apparel brand.</p></div>
-                      <div className="stack-card__results"><div><strong>38M</strong><span>Organic views</span></div><div><strong>+190k</strong><span>New followers</span></div></div>
+                      <div><div className="stack-card__meta mono"><span>Nursing Level Up</span><span>Web</span></div><h3 className="stack-card__title">A daily test platform for nursing students</h3><p className="muted">Designed and built the course and test website students use for their daily tests.</p></div>
+                      <div className="stack-card__results"><div><strong>800+</strong><span>Daily users</span></div><div><strong>Daily</strong><span>Tests for every student</span></div></div>
                     </div>
-                    <div className="art art--lime"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">verve</div></div>
+                    <div className="art art--ocean"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">nursing</div></div>
                     <div className="stack-card__shade"></div>
                   </a>
                 </article>
                 <article className="stack-card">
                   <a className="stack-card__inner" href="/work/" data-cursor-label="View case" style={{ position: 'relative' } as CSSProperties}>
                     <div className="stack-card__info">
-                      <div><div className="stack-card__meta mono"><span>Monarch Foods</span><span>2024</span></div><h3 className="stack-card__title">A heritage brand, re-plated for Gen Z</h3><p className="muted">Packaging refresh, e-commerce rebuild and an SEO content hub for a 40-year-old food company.</p></div>
-                      <div className="stack-card__results"><div><strong>+64%</strong><span>Conversion rate</span></div><div><strong>#1</strong><span>For 120+ keywords</span></div></div>
+                      <div><div className="stack-card__meta mono"><span>Rahul Deluxe</span><span>Web · SEO</span></div><h3 className="stack-card__title">A hotel website that brings in guests</h3><p className="muted">Hotel website and full SEO, built to rank among the best hotels in the city and win direct customers.</p></div>
+                      <div className="stack-card__results"><div><strong>Website</strong><span>Designed &amp; built</span></div><div><strong>SEO</strong><span>Local search optimised</span></div></div>
                     </div>
-                    <div className="art art--ember"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">monarch</div></div>
+                    <div className="art art--ember"><div className="art__inner" data-parallax="6"></div><div className="art__shape"></div><div className="art__word">rahul</div></div>
                     <div className="stack-card__shade"></div>
                   </a>
                 </article>
@@ -220,9 +222,9 @@ export default function HomePage() {
                 <a className="btn" href="/blog/"><span className="btn__label"><span data-text="Read the journal">Read the journal</span></span><span className="btn__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M18 6H8.5M18 6v9.5" /></svg></span></a>
               </div>
               <div className="posts" data-reveal-group="">
-                <a className="post-card" href="/post/" data-cursor-label="Read"><div className="art art--violet"><div className="art__inner"></div><div className="art__shape"></div></div><div className="post-card__meta mono"><span>Performance</span><span>6 min</span></div><h3>The creative is the targeting: how we brief ads in 2026</h3></a>
-                <a className="post-card" href="/post/" data-cursor-label="Read"><div className="art art--teal"><div className="art__inner"></div><div className="art__shape"></div></div><div className="post-card__meta mono"><span>SEO</span><span>8 min</span></div><h3>Winning AI search: a field guide for brands</h3></a>
-                <a className="post-card" href="/post/" data-cursor-label="Read"><div className="art art--sand"><div className="art__inner"></div><div className="art__shape"></div></div><div className="post-card__meta mono"><span>Brand</span><span>5 min</span></div><h3>Distinctive assets: why your logo isn't your brand</h3></a>
+                <PostCard p={POSTS[0]} />
+                <PostCard p={POSTS[1]} />
+                <PostCard p={POSTS[2]} />
               </div>
             </div>
           </section>
